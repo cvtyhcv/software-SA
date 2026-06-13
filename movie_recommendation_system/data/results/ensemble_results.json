@@ -1,0 +1,21 @@
+{
+  "ensemble_fusion": {
+    "ensemble_optimized": {
+      "rating_prediction": {
+        "rmse": 0.8284211216828833,
+        "mae": 0.6337289587081162,
+        "n_predictions": 18055,
+        "failed_predictions": 0
+      },
+      "top_n_recommendation": {
+        "k_10": {
+          "ndcg_at_k": 0.08065175428476669,
+          "recall_at_k": 0.012816842539448025,
+          "precision_at_k": 0.022277227722772276,
+          "n_evaluated_users": 606,
+          "failed_recommendations": 0
+        }
+      }
+    }
+  }
+}

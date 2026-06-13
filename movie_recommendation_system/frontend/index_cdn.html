@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电影推荐平台</title>
+    <!-- 引入Element Plus样式 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/element-plus@2.7.0/dist/index.css">
+    <!-- 引入Vue 3 -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.js"></script>
+    <!-- 引入Element Plus -->
+    <script src="https://cdn.jsdelivr.net/npm/element-plus@2.7.0/dist/index.full.js"></script>
+    <!-- 引入Axios -->
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.8/dist/axios.min.js"></script>
+    <!-- 引入Vue Router -->
+    <script src="https://cdn.jsdelivr.net/npm/vue-router@4.3.0/dist/vue-router.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <el-container>
+            <el-header>
+                <div class="header-content">
+                    <h1>电影推荐平台</h1>
+                    <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect">
+                        <el-menu-item index="1">首页</el-menu-item>
+                        <el-menu-item index="2">电影搜索</el-menu-item>
+                        <el-menu-item index="3">我的收藏</el-menu-item>
+                        <el-menu-item index="4">观看历史</el-menu-item>
+                        <el-menu-item index="5">个人中心</el-menu-item>
+                        <el-menu-item index="6">登录/注册</el-menu-item>
+                    </el-menu>
+                </div>
+            </el-header>
+            <el-main>
+                <router-view></router-view>
+            </el-main>
+            <el-footer>
+                <div class="footer-content">
+                    <p>© 2026 电影推荐平台 版权所有</p>
+                </div>
+            </el-footer>
+        </el-container>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+        const { createRouter, createWebHashHistory } = VueRouter;
+        const { ElMessage, ElMessageBox } = ElementPlus;
+
+        // 创建路由组件
+        const Home = {
+            template: `
+                <div>
+                    <h2>欢迎来到电影推荐平台</h2>
+                    <el-row :gutter="20">
+                        <el-col :span="8" v-for="i in 6" :key="i">
+                            <el-card shadow="hover">
+                                <template #header>
+                                    <div class="card-header">
+                                        <span>推荐电影 {{ i }}</span>
+                                    </div>
+                                </template>
+                                <div class="card-content">
+                                    <img src="https://picsum.photos/200/300?random={{ i }}" alt="电影海报" class="movie-poster">
+                                    <h3>电影标题 {{ i }}</h3>
+                                    <p>评分: 8.{{ i }}</p>
+                                    <el-button type="primary" size="small">查看详情</el-button>
+                                </div>
+                            </el-card>
+                        </el-col>
+                    </el-row>
+                </div>
+            `
+        };
+
+        const Search = {
+            template: `
+                <div>
+                    <h2>电影搜索</h2>
+                    <el-input placeholder="请输入电影名称" v-model="searchQuery" clearable>
+                        <template #append>
+                            <el-button @click="searchMovies">搜索</el-button>
+                        </template>
+                    </el-input>
+                    <div class="search-results" v-if="movies.length > 0">
+                        <h3>搜索结果 ({{ movies.length }})</h3>
+                        <el-row :gutter="20">
+                            <el-col :span="8" v-for="movie in movies" :key="movie.id">
+                                <el-card shadow="hover">
+                                    <template #header>
+                                        <div class="card-header">
+                                            <span>{{ movie.title }}</span>
+                                        </div>
+                                    </template>
+                                    <div class="card-content">
+                                        <img :src="movie.poster" alt="电影海报" class="movie-poster">
+                                        <h3>{{ movie.title }}</h3>
+                                        <p>评分: {{ movie.rating }}</p>
+                                        <el-button type="primary" size="small">查看详情</el-button>
+                                    </div>
+                                </el-card>
+                            </el-col>
+                        </el-row>
+                    </div>
+                </div>
+            `,
+            data() {
+                return {
+                    searchQuery: '',
+                    movies: []
+                };
+            },
+            methods: {
+                searchMovies() {
+                    // 模拟搜索结果
+                    this.movies = [
+                        { id: 1, title: '电影1', rating: 8.5, poster: 'https://picsum.photos/200/300?random=1' },
+                        { id: 2, title: '电影2', rating: 8.3, poster: 'https://picsum.photos/200/300?random=2' },
+                        { id: 3, title: '电影3', rating: 8.7, poster: 'https://picsum.photos/200/300?random=3' }
+                    ];
+                }
+            }
+        };
+
+        const Favorites = {
+            template: `<div><h2>我的收藏</h2><p>暂无收藏的电影</p></div>`
+        };
+
+        const History = {
+            template: `<div><h2>观看历史</h2><p>暂无观看历史</p></div>`
+        };
+
+        const Profile = {
+            template: `<div><h2>个人中心</h2><p>请先登录</p></div>`
+        };
+
+        const Login = {
+            template: `
+                <div class="login-container">
+                    <el-card shadow="hover" class="login-card">
+                        <h2>用户登录</h2>
+                        <el-form :model="loginForm" label-width="80px">
+                            <el-form-item label="用户名">
+                                <el-input v-model="loginForm.username" placeholder="请输入用户名"></el-input>
+                            </el-form-item>
+                            <el-form-item label="密码">
+                                <el-input type="password" v-model="loginForm.password" placeholder="请输入密码"></el-input>
+                            </el-form-item>
+                            <el-form-item>
+                                <el-button type="primary" @click="login">登录</el-button>
+                                <el-button @click="register">注册</el-button>
+                            </el-form-item>
+                        </el-form>
+                    </el-card>
+                </div>
+            `,
+            data() {
+                return {
+                    loginForm: {
+                        username: '',
+                        password: ''
+                    }
+                };
+            },
+            methods: {
+                login() {
+                    ElMessage.success('登录成功');
+                    this.$router.push('/');
+                },
+                register() {
+                    this.$router.push('/register');
+                }
+            }
+        };
+
+        const Register = {
+            template: `
+                <div class="register-container">
+                    <el-card shadow="hover" class="register-card">
+                        <h2>用户注册</h2>
+                        <el-form :model="registerForm" label-width="100px">
+                            <el-form-item label="用户名">
+                                <el-input v-model="registerForm.username" placeholder="请输入用户名"></el-input>
+                            </el-form-item>
+                            <el-form-item label="密码">
+                                <el-input type="password" v-model="registerForm.password" placeholder="请输入密码"></el-input>
+                            </el-form-item>
+                            <el-form-item label="确认密码">
+                                <el-input type="password" v-model="registerForm.confirmPassword" placeholder="请确认密码"></el-input>
+                            </el-form-item>
+                            <el-form-item label="邮箱">
+                                <el-input v-model="registerForm.email" placeholder="请输入邮箱"></el-input>
+                            </el-form-item>
+                            <el-form-item>
+                                <el-button type="primary" @click="register">注册</el-button>
+                                <el-button @click="login">返回登录</el-button>
+                            </el-form-item>
+                        </el-form>
+                    </el-card>
+                </div>
+            `,
+            data() {
+                return {
+                    registerForm: {
+                        username: '',
+                        password: '',
+                        confirmPassword: '',
+                        email: ''
+                    }
+                };
+            },
+            methods: {
+                register() {
+                    ElMessage.success('注册成功');
+                    this.$router.push('/login');
+                },
+                login() {
+                    this.$router.push('/login');
+                }
+            }
+        };
+
+        // 创建路由实例
+        const router = createRouter({
+            history: createWebHashHistory(),
+            routes: [
+                { path: '/', component: Home },
+                { path: '/search', component: Search },
+                { path: '/favorites', component: Favorites },
+                { path: '/history', component: History },
+                { path: '/profile', component: Profile },
+                { path: '/login', component: Login },
+                { path: '/register', component: Register }
+            ]
+        });
+
+        // 创建Vue应用
+        const app = createApp({
+            data() {
+                return {
+                    activeIndex: '1'
+                };
+            },
+            methods: {
+                handleSelect(key, keyPath) {
+                    console.log(key, keyPath);
+                }
+            }
+        });
+
+        // 使用插件
+        app.use(router);
+        app.use(ElementPlus);
+
+        // 挂载应用
+        app.mount('#app');
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+        }
+
+        #app {
+            min-height: 100vh;
+        }
+
+        .el-header {
+            background-color: #409EFF;
+            color: white;
+            padding: 0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .header-content h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .el-main {
+            padding: 20px;
+            background-color: #f5f7fa;
+        }
+
+        .el-footer {
+            background-color: #303133;
+            color: #606266;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .footer-content {
+            margin: 0 auto;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-content {
+            text-align: center;
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .login-container,
+        .register-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+        }
+
+        .login-card,
+        .register-card {
+            width: 400px;
+        }
+
+        .login-card h2,
+        .register-card h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</body>
+</html>

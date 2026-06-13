@@ -1,0 +1,10 @@
+# 忽略大型模型文件
+*.pkl
+*.h5
+*.pt
+*.pth
+*.onnx
+movie_recommendation_system/data/models/
+movie_recommendation_system/data/raw/
+movie_recommendation_system/data/processed/
+node_modules/

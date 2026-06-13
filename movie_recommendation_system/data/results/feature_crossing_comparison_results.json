@@ -1,0 +1,17 @@
+{
+  "rating_prediction": {
+    "rmse": 0.879032914814578,
+    "mae": 0.6864731907051879,
+    "n_predictions": 18055,
+    "failed_predictions": 0
+  },
+  "top_n_recommendation": {
+    "k_10": {
+      "ndcg_at_k": 0.09317658027240532,
+      "recall_at_k": 0.01675693737395646,
+      "precision_at_k": 0.02838283828382839,
+      "n_evaluated_users": 606,
+      "failed_recommendations": 0
+    }
+  }
+}

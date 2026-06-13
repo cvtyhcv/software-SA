@@ -1,0 +1,269 @@
+{
+  "timestamp": "2026-03-18T08:41:17.128732",
+  "data_info": {
+    "train_samples": 72219,
+    "test_samples": 18055,
+    "n_users": 610,
+    "n_movies": 3650
+  },
+  "results": {
+    "baseline_models": {
+      "baseline": {
+        "rating_prediction": {
+          "rmse": 0.9397599130988276,
+          "mae": 0.7294820825256162,
+          "n_predictions": 18055,
+          "failed_predictions": 0
+        },
+        "top_n_recommendation": {
+          "k_5": {
+            "ndcg_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "n_evaluated_users": 0,
+            "failed_recommendations": 606
+          },
+          "k_10": {
+            "ndcg_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "n_evaluated_users": 0,
+            "failed_recommendations": 606
+          },
+          "k_20": {
+            "ndcg_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "n_evaluated_users": 0,
+            "failed_recommendations": 606
+          }
+        }
+      },
+      "hybrid_baseline": {
+        "rating_prediction": {
+          "rmse": 0.9397599130988276,
+          "mae": 0.7294820825256162,
+          "n_predictions": 18055,
+          "failed_predictions": 0
+        },
+        "top_n_recommendation": {
+          "k_5": {
+            "ndcg_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "n_evaluated_users": 0,
+            "failed_recommendations": 606
+          },
+          "k_10": {
+            "ndcg_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "n_evaluated_users": 0,
+            "failed_recommendations": 606
+          },
+          "k_20": {
+            "ndcg_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "n_evaluated_users": 0,
+            "failed_recommendations": 606
+          }
+        }
+      }
+    },
+    "collaborative_filtering": {
+      "item_cf": {
+        "rating_prediction": {
+          "rmse": 0.8598112085758322,
+          "mae": 0.6562633508802074,
+          "n_predictions": 18055,
+          "failed_predictions": 0
+        },
+        "top_n_recommendation": {
+          "k_5": {
+            "ndcg_at_k": 0.07574193720689829,
+            "recall_at_k": 0.004789385368339415,
+            "precision_at_k": 0.03597359735973597,
+            "n_evaluated_users": 606,
+            "failed_recommendations": 0
+          },
+          "k_10": {
+            "ndcg_at_k": 0.09109135628837799,
+            "recall_at_k": 0.008790275970244881,
+            "precision_at_k": 0.03300330033003301,
+            "n_evaluated_users": 606,
+            "failed_recommendations": 0
+          },
+          "k_20": {
+            "ndcg_at_k": 0.10416489383231672,
+            "recall_at_k": 0.016971515767061088,
+            "precision_at_k": 0.028052805280528052,
+            "n_evaluated_users": 606,
+            "failed_recommendations": 0
+          }
+        }
+      },
+      "user_cf": {
+        "rating_prediction": {
+          "rmse": 0.9567953064319425,
+          "mae": 0.7398213250915386,
+          "n_predictions": 18055,
+          "failed_predictions": 0
+        },
+        "top_n_recommendation": {
+          "k_5": {
+            "ndcg_at_k": 0.005884051631500433,
+            "recall_at_k": 0.0030810356167891924,
+            "precision_at_k": 0.0023102310231023103,
+            "n_evaluated_users": 606,
+            "failed_recommendations": 0
+          },
+          "k_10": {
+            "ndcg_at_k": 0.006838060959282241,
+            "recall_at_k": 0.0035852527051646963,
+            "precision_at_k": 0.0014851485148514854,
+            "n_evaluated_users": 606,
+            "failed_recommendations": 0
+          },
+          "k_20": {
+            "ndcg_at_k": 0.02008207291232879,
+            "recall_at_k": 0.012998813060728821,
+            "precision_at_k": 0.0039603960396039604,
+            "n_evaluated_users": 606,
+            "failed_recommendations": 0
+          }
+        }
+      }
+    },
+    "deep_learning": {
+      "two_tower": {
+        "rating_prediction": {
+          "rmse": 0.8680198418500782,
+          "mae": 0.6620747034980861,
+          "n_predictions": 18055,
+          "failed_predictions": 0
+        },
+        "top_n_recommendation": {
+          "k_5": {
+            "ndcg_at_k": 0.03480099205635353,
+            "recall_at_k": 0.006171914544484916,
+            "precision_at_k": 0.012211221122112212,
+            "n_evaluated_users": 606,
+            "failed_recommendations": 0
+          },
+          "k_10": {
+            "ndcg_at_k": 0.04880033137311105,
+            "recall_at_k": 0.009735761641522182,
+            "precision_at_k": 0.010891089108910892,
+            "n_evaluated_users": 606,
+            "failed_recommendations": 0
+          },
+          "k_20": {
+            "ndcg_at_k": 0.06663696821801371,
+            "recall_at_k": 0.01758486953720403,
+            "precision_at_k": 0.010726072607260726,
+            "n_evaluated_users": 606,
+            "failed_recommendations": 0
+          }
+        }
+      },
+      "train_losses": [
+        1.5548483567187306,
+        1.0286749719309722,
+        0.9300749474616439,
+        0.876382155258327,
+        0.8371683335978235,
+        0.8065487653964821,
+        0.7746366991171146,
+        0.7492829131574597,
+        0.7258243869345096,
+        0.7069534353990858,
+        0.6935638395720573,
+        0.6775169525256005,
+        0.660228196597352,
+        0.6511939923038752,
+        0.6386229748650069,
+        0.6262073436811197,
+        0.6181999038470507,
+        0.606514221787874,
+        0.598195307878218,
+        0.5892254779701098,
+        0.5828398329209102,
+        0.571034667875236,
+        0.5634635595255942,
+        0.5592921509970203,
+        0.5499005748399998,
+        0.5464150895078275,
+        0.5349580828798112,
+        0.5313295826263226,
+        0.5228588486307502,
+        0.514848132331464
+      ],
+      "val_losses": []
+    },
+    "ensemble_fusion": {
+      "ensemble_fusion": {
+        "ensemble_optimized": {
+          "rating_prediction": {
+            "rmse": 0.8272190954578864,
+            "mae": 0.6333134605721199,
+            "n_predictions": 18055,
+            "failed_predictions": 0
+          },
+          "top_n_recommendation": {
+            "k_10": {
+              "ndcg_at_k": 0.08955322359904905,
+              "recall_at_k": 0.015603682362964293,
+              "precision_at_k": 0.025082508250825083,
+              "n_evaluated_users": 606,
+              "failed_recommendations": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "comparison_table": {
+    "baseline_models": {
+      "baseline": {
+        "rmse": 0.9397599130988276,
+        "mae": 0.7294820825256162,
+        "ndcg_at_10": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_10": 0.0
+      },
+      "hybrid_baseline": {
+        "rmse": 0.9397599130988276,
+        "mae": 0.7294820825256162,
+        "ndcg_at_10": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_10": 0.0
+      }
+    },
+    "collaborative_filtering": {
+      "item_cf": {
+        "rmse": 0.8598112085758322,
+        "mae": 0.6562633508802074,
+        "ndcg_at_10": 0.09109135628837799,
+        "recall_at_10": 0.008790275970244881,
+        "precision_at_10": 0.03300330033003301
+      },
+      "user_cf": {
+        "rmse": 0.9567953064319425,
+        "mae": 0.7398213250915386,
+        "ndcg_at_10": 0.006838060959282241,
+        "recall_at_10": 0.0035852527051646963,
+        "precision_at_10": 0.0014851485148514854
+      }
+    },
+    "deep_learning": {
+      "two_tower": {
+        "rmse": 0.8680198418500782,
+        "mae": 0.6620747034980861,
+        "ndcg_at_10": 0.04880033137311105,
+        "recall_at_10": 0.009735761641522182,
+        "precision_at_10": 0.010891089108910892
+      }
+    }
+  }
+}

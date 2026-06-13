@@ -1,0 +1,11 @@
+{
+  "weights": {
+    "feature_cross": 0.4,
+    "item_cf": 0.35,
+    "two_tower": 0.15,
+    "baseline": 0.05,
+    "user_cf": 0.05
+  },
+  "models_dir": "models",
+  "created_at": "2026-04-12T14:15:48.507439"
+}

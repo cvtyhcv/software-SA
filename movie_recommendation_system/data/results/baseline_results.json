@@ -1,0 +1,64 @@
+{
+  "baseline": {
+    "rating_prediction": {
+      "rmse": 0.9397599130988276,
+      "mae": 0.7294820825256162,
+      "n_predictions": 18055,
+      "failed_predictions": 0
+    },
+    "top_n_recommendation": {
+      "k_5": {
+        "ndcg_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "n_evaluated_users": 0,
+        "failed_recommendations": 606
+      },
+      "k_10": {
+        "ndcg_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "n_evaluated_users": 0,
+        "failed_recommendations": 606
+      },
+      "k_20": {
+        "ndcg_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "n_evaluated_users": 0,
+        "failed_recommendations": 606
+      }
+    }
+  },
+  "hybrid_baseline": {
+    "rating_prediction": {
+      "rmse": 0.9397599130988276,
+      "mae": 0.7294820825256162,
+      "n_predictions": 18055,
+      "failed_predictions": 0
+    },
+    "top_n_recommendation": {
+      "k_5": {
+        "ndcg_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "n_evaluated_users": 0,
+        "failed_recommendations": 606
+      },
+      "k_10": {
+        "ndcg_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "n_evaluated_users": 0,
+        "failed_recommendations": 606
+      },
+      "k_20": {
+        "ndcg_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "n_evaluated_users": 0,
+        "failed_recommendations": 606
+      }
+    }
+  }
+}

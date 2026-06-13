@@ -1,0 +1,9 @@
+{
+  "weights": {
+    "item_cf": 0.47368421052631576,
+    "two_tower": 0.42105263157894735,
+    "baseline": 0.10526315789473684,
+    "user_cf": 0.0
+  },
+  "models_dir": "models"
+}
